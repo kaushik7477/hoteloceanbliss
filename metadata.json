@@ -1,0 +1,6 @@
+{
+  "name": "Hotel Ocean Bliss",
+  "description": "Luxury beachfront boutique hotel in Digha, West Bengal — Onyx & Gilded coastal sanctuary overlooking the Bay of Bengal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
