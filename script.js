@@ -398,7 +398,7 @@ function renderRooms() {
   grid.innerHTML = ROOMS_DATA
     .map(
       (room, idx) => `
-      <article class="room-card" data-reveal="up" data-delay="${(idx % 3) + 1}">
+      <article class="room-card" data-reveal="up" data-delay="${(idx % 3) + 1}" data-room-id="${room.id}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(room.name)}">
         <div class="room-card-media media-frame">
           <img
             src="${room.image}"
@@ -406,6 +406,7 @@ function renderRooms() {
             loading="lazy"
             referrerpolicy="no-referrer"
           />
+          <span class="room-card-badge" aria-hidden="true">View Room</span>
         </div>
         <div class="room-card-body">
           <p class="room-meta-line">${escapeHtml(room.occupancyLabel)}</p>
@@ -430,6 +431,81 @@ function renderRooms() {
     .join('');
 
   observeRevealNodes(grid);
+
+  grid.querySelectorAll('.room-card').forEach((card) => {
+    const id = card.getAttribute('data-room-id') || '';
+    card.addEventListener('click', () => openRoomPreview(id));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openRoomPreview(id);
+      }
+    });
+  });
+}
+
+/** @param {string} roomId */
+function openRoomPreview(roomId) {
+  const room = ROOMS_DATA.find((r) => r.id === roomId);
+  const modal = document.getElementById('room-preview-modal');
+  if (!room || !modal) return;
+
+  const imgEl = /** @type {HTMLImageElement | null} */ (document.getElementById('room-preview-img'));
+  const metaEl = document.getElementById('room-preview-meta');
+  const titleEl = document.getElementById('room-preview-title');
+  const amenitiesEl = document.getElementById('room-preview-amenities');
+  const waEl = /** @type {HTMLAnchorElement | null} */ (document.getElementById('room-preview-wa'));
+
+  if (imgEl) {
+    imgEl.src = room.image;
+    imgEl.alt = room.alt;
+  }
+  if (metaEl) metaEl.textContent = `${room.categoryLabel} · ${room.occupancyLabel}`;
+  if (titleEl) titleEl.textContent = room.name;
+  if (amenitiesEl) {
+    amenitiesEl.innerHTML = room.amenities
+      .map(
+        (a) => `
+      <span class="room-mini-icon">
+        ${getRoomMiniSvg(a.icon)}
+        <span>${escapeHtml(a.label)}</span>
+      </span>
+    `
+      )
+      .join('');
+  }
+  if (waEl) {
+    const msg = `Hi, I would like to inquire about the ${room.name} (${room.occupancyLabel}) at Hotel Ocean Bliss.`;
+    waEl.href = `https://wa.me/919674469496?text=${encodeURIComponent(msg)}`;
+  }
+
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('no-scroll');
+  document.getElementById('room-preview-close')?.focus({ preventScroll: true });
+}
+
+function closeRoomPreview() {
+  const modal = document.getElementById('room-preview-modal');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('no-scroll');
+}
+
+function initRoomPreviewModal() {
+  const modal = document.getElementById('room-preview-modal');
+  const closeBtn = document.getElementById('room-preview-close');
+
+  closeBtn?.addEventListener('click', closeRoomPreview);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeRoomPreview();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
+      closeRoomPreview();
+    }
+  });
 }
 
 // ============================================================================
@@ -461,7 +537,8 @@ function initBookingModal() {
   const autoOpenTimer = window.setTimeout(() => {
     const lightboxOpen = document.getElementById('lightbox-modal')?.classList.contains('is-open');
     const drawerOpen = document.getElementById('mobile-drawer')?.classList.contains('is-open');
-    if (!autoOpenedOrInteracted && !lightboxOpen && !drawerOpen && !modal?.classList.contains('is-open')) {
+    const roomPreviewOpen = document.getElementById('room-preview-modal')?.classList.contains('is-open');
+    if (!autoOpenedOrInteracted && !lightboxOpen && !drawerOpen && !roomPreviewOpen && !modal?.classList.contains('is-open')) {
       autoOpenedOrInteracted = true;
       openBookingModal();
     }
@@ -754,6 +831,25 @@ function initAboutCardDeck() {
 }
 
 // ============================================================================
+// FAQ ACCORDION & FLOATING CONCIERGE DOCK
+// ============================================================================
+
+function initFloatingDock() {
+  const topBtn = document.getElementById('back-to-top-btn');
+  if (!topBtn) return;
+
+  const toggleTop = () => {
+    topBtn.classList.toggle('is-visible', window.scrollY > 420);
+  };
+  toggleTop();
+  window.addEventListener('scroll', toggleTop, { passive: true });
+
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// ============================================================================
 // INIT
 // ============================================================================
 
@@ -765,8 +861,10 @@ function initApp() {
   initScrollAnimations();
   initAboutCardDeck();
   renderRooms();
+  initRoomPreviewModal();
   initBookingModal();
   initGalleryAndLightbox();
+  initFloatingDock();
   initContactForm();
 }
 

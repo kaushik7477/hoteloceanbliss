@@ -80,6 +80,7 @@ html {
   background-color: var(--bg-champagne);
   color: var(--text-espresso);
   font-size: 16px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -94,6 +95,10 @@ body {
 
 body.no-scroll {
   overflow: hidden;
+}
+
+main {
+  overflow-x: clip;
 }
 
 img {
@@ -893,6 +898,7 @@ ol {
    ========================================================================== */
 .about-section {
   background-color: var(--bg-champagne);
+  overflow-x: clip;
 }
 
 .about-grid {
@@ -1063,6 +1069,7 @@ ol {
   border: 1px solid var(--border-gold-hairline);
   border-radius: var(--radius-md);
   overflow: hidden;
+  cursor: pointer;
   transition: transform var(--dur-med) var(--ease-editorial),
     border-color var(--dur-fast) var(--ease-editorial),
     box-shadow var(--dur-med) var(--ease-editorial);
@@ -1075,7 +1082,35 @@ ol {
 }
 
 .room-card-media {
+  position: relative;
   aspect-ratio: 4 / 3;
+}
+
+.room-card-badge {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-on-photo);
+  background-color: rgba(35, 27, 18, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 253, 248, 0.24);
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--dur-fast) var(--ease-editorial),
+    transform var(--dur-fast) var(--ease-editorial);
+}
+
+.room-card:hover .room-card-badge,
+.room-card:focus-visible .room-card-badge {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .room-card-media img {
@@ -2168,6 +2203,103 @@ a.contact-icon-row:hover {
   100% {
     transform: translateX(-50%);
   }
+}
+
+/* ==========================================================================
+   ROOM QUICK-VIEW MODAL & FLOATING CONCIER DOCK
+   ========================================================================== */
+.room-preview-dialog {
+  max-width: 520px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold-hairline);
+}
+
+.room-preview-media {
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-sand-soft);
+}
+
+.room-preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-preview-body {
+  padding: 1.4rem 1.75rem 1.75rem;
+  text-align: center;
+}
+
+.room-preview-title {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 1.95rem);
+  font-weight: 600;
+  color: var(--text-espresso);
+}
+
+.room-preview-amenities {
+  margin-top: 1rem;
+  justify-content: center;
+}
+
+.room-preview-actions {
+  margin-top: 1.25rem;
+}
+
+.floating-dock {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 860;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dock-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(35, 27, 18, 0.2);
+  transition: transform var(--dur-fast) var(--ease-editorial),
+    opacity var(--dur-med) var(--ease-editorial),
+    background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.dock-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.dock-call-btn {
+  background-color: var(--accent-gold-light);
+  color: var(--text-espresso);
+  border: 1px solid rgba(178, 136, 63, 0.45);
+}
+
+.dock-wa-btn {
+  background-color: #165B3F;
+  color: #ffffff;
+}
+
+.dock-top-btn {
+  background-color: rgba(255, 253, 248, 0.94);
+  color: var(--text-espresso);
+  border: 1px solid var(--border-gold-strong);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.dock-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 /* Reduced Motion Accessibility */
