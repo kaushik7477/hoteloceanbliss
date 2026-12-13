@@ -18,7 +18,7 @@ const ROOMS_DATA = [
     name: 'Deluxe Umber Room',
     occupancyLabel: '2 Guests',
     tariff: 6800,
-    image: 'src/assets/images/deluxe_umber_room_1796735832123.jpg',
+    image: 'src/assets/images/deluxe_ac_room.jpg',
     alt: 'Deluxe Umber Room with fluted walnut walls and brass bedside lamps',
     amenities: [
       { icon: 'wifi', label: 'Wi-Fi' },
@@ -42,7 +42,7 @@ const ROOMS_DATA = [
     name: 'Coastal Terrace Room',
     occupancyLabel: '3 Guests',
     tariff: 8200,
-    image: 'src/assets/images/deluxe_umber_room_1796735832123.jpg',
+    image: 'src/assets/images/deluxe_ac_room.jpg',
     alt: 'Coastal Terrace Room with sheer curtains and warm golden lighting',
     amenities: [
       { icon: 'wifi', label: 'Wi-Fi' },
@@ -66,7 +66,7 @@ const ROOMS_DATA = [
     name: 'Oceanfront Veranda Suite',
     occupancyLabel: '2 Guests',
     tariff: 11500,
-    image: 'src/assets/images/seaview_balcony_suite_1796735830952.jpg',
+    image: 'src/assets/images/coastal_balcony_view.jpg',
     alt: 'Oceanfront Veranda Suite opening onto a sunlit Bay of Bengal deck',
     amenities: [
       { icon: 'wifi', label: 'Wi-Fi' },
@@ -90,7 +90,7 @@ const ROOMS_DATA = [
     name: 'Sunset Horizon Suite',
     occupancyLabel: '4 Guests',
     tariff: 14200,
-    image: 'src/assets/images/seaview_balcony_suite_1796735830952.jpg',
+    image: 'src/assets/images/coastal_balcony_view.jpg',
     alt: 'Sunset Horizon Suite with panoramic glass doors and ocean deck',
     amenities: [
       { icon: 'wifi', label: 'Wi-Fi' },
@@ -113,7 +113,7 @@ const ROOMS_DATA = [
     name: 'The Royal Bay Penthouse',
     occupancyLabel: '4 Guests',
     tariff: 22500,
-    image: 'src/assets/images/royal_penthouse_pool_1796735834389.jpg',
+    image: 'src/assets/images/hero_ocean_bliss_1796735830418.jpg',
     alt: 'The Royal Bay Penthouse private glowing plunge pool overlooking twilight ocean',
     amenities: [
       { icon: 'wifi', label: 'Fiber' },
@@ -136,7 +136,7 @@ const ROOMS_DATA = [
     name: 'Gilded Horizon Residence',
     occupancyLabel: '3 Guests',
     tariff: 19400,
-    image: 'src/assets/images/royal_penthouse_pool_1796735834389.jpg',
+    image: 'src/assets/images/hero_ocean_bliss_1796735830418.jpg',
     alt: 'Gilded Horizon Residence twilight terrace and espresso timber lounge',
     amenities: [
       { icon: 'wifi', label: 'Fiber' },
@@ -158,12 +158,13 @@ const ROOMS_DATA = [
 const GALLERY_ITEMS = [
   {
     id: 'gal-1',
-    categories: ['beach', 'dining'],
-    categoryLabel: 'Digha Beach',
-    title: 'Twilight Seafront & Pool',
-    image: 'src/assets/images/hero_ocean_bliss_1796735830418.jpg',
-    alt: 'Hotel Ocean Bliss illuminated beachfront resort and infinity pool at twilight',
+    categories: ['rooms', 'landmarks'],
+    categoryLabel: 'Hotel Ocean Bliss',
+    title: 'Hotel Ocean Bliss Exterior',
+    image: 'src/assets/images/hotel_ocean_bliss_exterior.jpg',
+    alt: 'Hotel Ocean Bliss illuminated exterior facade at twilight',
     layoutClass: 'is-wide',
+    objectPosition: 'center 48%',
   },
   {
     id: 'gal-2',
@@ -173,42 +174,47 @@ const GALLERY_ITEMS = [
     image: 'src/assets/images/digha_golden_waves_1796735830340.jpg',
     alt: 'Golden sunset waves rolling onto wet reflective sand at Digha Beach',
     layoutClass: '',
+    objectPosition: 'center center',
   },
   {
     id: 'gal-3',
-    categories: ['rooms'],
-    categoryLabel: 'Suites',
-    title: 'Oceanfront Veranda Suite',
-    image: 'src/assets/images/seaview_balcony_suite_1796735830952.jpg',
-    alt: 'Sea-View Veranda Suite looking onto golden Bay of Bengal balcony',
+    categories: ['beach', 'landmarks'],
+    categoryLabel: 'Digha Beach',
+    title: 'Old Digha Beach Promenade',
+    image: 'src/assets/images/digha_beach_promenade.jpg',
+    alt: 'Aerial view of the Digha Sea Beach coastal promenade and Bay of Bengal shoreline',
     layoutClass: 'is-tall',
+    objectPosition: 'center 38%',
   },
   {
     id: 'gal-4',
-    categories: ['dining'],
-    categoryLabel: 'Dining',
-    title: 'Rooftop Coastal Table',
-    image: 'src/assets/images/rooftop_coastal_dining_1796735835116.jpg',
-    alt: 'Candlelit rooftop restaurant terrace overlooking the ocean with Bengali seafood',
+    categories: ['landmarks'],
+    categoryLabel: 'Landmarks',
+    title: 'Digha Jagannath Temple',
+    image: 'src/assets/images/digha_jagannath_temple_day.jpg',
+    alt: 'Digha Jagannath Temple complex in daylight with landscaped lawns',
     layoutClass: 'is-wide',
+    objectPosition: 'center 52%',
   },
   {
     id: 'gal-5',
     categories: ['rooms'],
-    categoryLabel: 'Suites',
-    title: 'Deluxe Umber Room',
-    image: 'src/assets/images/deluxe_umber_room_1796735832123.jpg',
-    alt: 'Deluxe Umber Room interior with fluted walnut walls and brass lamps',
+    categoryLabel: 'Rooms',
+    title: 'Deluxe AC Room',
+    image: 'src/assets/images/deluxe_ac_room.jpg',
+    alt: 'Spacious Deluxe AC Room with air conditioning, warm lighting, and dressing mirror',
     layoutClass: '',
+    objectPosition: 'center 55%',
   },
   {
     id: 'gal-6',
-    categories: ['rooms', 'dining'],
-    categoryLabel: 'Penthouse',
-    title: 'Royal Bay Plunge Pool',
-    image: 'src/assets/images/royal_penthouse_pool_1796735834389.jpg',
-    alt: 'Royal Penthouse private glowing infinity plunge pool overlooking twilight ocean',
+    categories: ['beach', 'rooms'],
+    categoryLabel: 'Sea View',
+    title: 'Balcony Bay View',
+    image: 'src/assets/images/coastal_balcony_view.jpg',
+    alt: 'Bay of Bengal sea view with palm trees seen from the hotel balcony',
     layoutClass: '',
+    objectPosition: 'center 55%',
   },
 ];
 
@@ -478,7 +484,7 @@ function openBookingModal() {
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('no-scroll');
-  document.getElementById('booking-modal-close')?.focus();
+  document.getElementById('booking-modal-close')?.focus({ preventScroll: true });
 }
 
 function closeBookingModal() {
@@ -492,20 +498,40 @@ function closeBookingModal() {
 function initBookingModal() {
   const modal = document.getElementById('booking-modal');
   const closeBtn = document.getElementById('booking-modal-close');
+  let autoOpenedOrInteracted = false;
+
+  const autoOpenTimer = window.setTimeout(() => {
+    const lightboxOpen = document.getElementById('lightbox-modal')?.classList.contains('is-open');
+    const drawerOpen = document.getElementById('mobile-drawer')?.classList.contains('is-open');
+    if (!autoOpenedOrInteracted && !lightboxOpen && !drawerOpen && !modal?.classList.contains('is-open')) {
+      autoOpenedOrInteracted = true;
+      openBookingModal();
+    }
+  }, 5000);
 
   document.querySelectorAll('[data-open-booking]').forEach((btn) => {
-    btn.addEventListener('click', openBookingModal);
+    btn.addEventListener('click', () => {
+      autoOpenedOrInteracted = true;
+      window.clearTimeout(autoOpenTimer);
+      openBookingModal();
+    });
   });
 
-  closeBtn?.addEventListener('click', closeBookingModal);
+  const handleClose = () => {
+    autoOpenedOrInteracted = true;
+    window.clearTimeout(autoOpenTimer);
+    closeBookingModal();
+  };
+
+  closeBtn?.addEventListener('click', handleClose);
 
   modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeBookingModal();
+    if (e.target === modal) handleClose();
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
-      closeBookingModal();
+      handleClose();
     }
   });
 }
@@ -536,6 +562,7 @@ function renderGallery() {
           <img
             src="${item.image}"
             alt="${escapeHtml(item.alt)}"
+            style="object-position: ${item.objectPosition || 'center center'}"
             loading="lazy"
             referrerpolicy="no-referrer"
           />
@@ -703,6 +730,72 @@ function initContactForm() {
 }
 
 // ============================================================================
+// ABOUT STACKED CARD-DECK SWIPE
+// ============================================================================
+
+function initAboutCardDeck() {
+  const deck = document.getElementById('about-card-deck');
+  if (!deck) return;
+
+  const cards = Array.from(deck.querySelectorAll('.about-card'));
+  if (cards.length < 2) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let frontIdx = 0;
+  let step = 0;
+  let isAnimating = false;
+  let paused = false;
+  let intervalId = 0;
+
+  const swapCards = () => {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    const frontCard = cards[frontIdx];
+    const backIdx = (frontIdx + 1) % cards.length;
+    const backCard = cards[backIdx];
+    const swipeClass = step % 2 === 0 ? 'is-swipe-left' : 'is-swipe-right';
+    step += 1;
+
+    frontCard.classList.remove('is-front');
+    frontCard.classList.add(swipeClass);
+
+    window.setTimeout(() => {
+      backCard.classList.remove('is-back');
+      backCard.classList.add('is-front');
+    }, 90);
+
+    window.setTimeout(() => {
+      frontCard.classList.remove(swipeClass);
+      frontCard.classList.add('is-back');
+      frontIdx = backIdx;
+      isAnimating = false;
+    }, 520);
+  };
+
+  const startAutoCycle = () => {
+    window.clearInterval(intervalId);
+    intervalId = window.setInterval(() => {
+      if (!paused) swapCards();
+    }, 2400);
+  };
+
+  deck.addEventListener('mouseenter', () => {
+    paused = true;
+  });
+  deck.addEventListener('mouseleave', () => {
+    paused = false;
+  });
+  deck.addEventListener('click', () => {
+    swapCards();
+    startAutoCycle();
+  });
+
+  startAutoCycle();
+}
+
+// ============================================================================
 // INIT
 // ============================================================================
 
@@ -712,6 +805,7 @@ function initApp() {
 
   initNavigation();
   initScrollAnimations();
+  initAboutCardDeck();
   renderRooms();
   initBookingModal();
   initGalleryAndLightbox();
